@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONEY FLOW | Управление финансами</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">MONEY<span>FLOW.</span></h2>
+
+    <nav>
+        <a href="#dashboard" class="active">▦ Главная</a>
+        <a href="#transactions">↕ Операции</a>
+        <a href="#analytics">◉ Аналитика</a>
+        <a href="#debts">♙ Долги</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>PERSONAL FINANCE</p>
+        <small>Version 1.0</small>
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Мои финансы</h1>
+            <p>Управляй своими деньгами разумно.</p>
+        </div>
+        <div class="user-avatar">M</div>
+    </header>
+
+    <section id="dashboard">
+        <div class="balance-card">
+            <p>ОБЩИЙ БАЛАНС</p>
+            <h1 id="balance" aria-live="polite">0 сум</h1>
+            <span>Стартовый баланс + доходы − расходы</span>
+
+            <form id="openingBalanceForm" class="opening-balance-form">
+                <label for="openingBalance">Укажи деньги, которые уже есть (сум)</label>
+                <div class="opening-balance-controls">
+                    <input id="openingBalance" type="number" min="0" step="1"
+                        placeholder="Например: 500000" required>
+                    <button type="submit">Сохранить</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon green">↗</div>
+                <p>Общий доход</p>
+                <h2 id="income">0 сум</h2>
+                <small>Все поступления</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">↘</div>
+                <p>Общие расходы</p>
+                <h2 id="expense">0 сум</h2>
+                <small>Все траты</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <p>Мне должны</p>
+                <h2 id="owed">0 сум</h2>
+                <small>Невозвращённые долги</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-grid">
+        <div class="panel" id="transactions">
+            <div class="panel-heading">
+                <div>
+                    <h2>Новая операция</h2>
+                    <p>Добавь доход или расход</p>
+                </div>
+            </div>
+
+            <form id="transactionForm">
+                <label>Тип операции</label>
+                <select id="type">
+                    <option value="expense">Расход</option>
+                    <option value="income">Доход / зарплата</option>
+                </select>
+
+                <label>Название операции</label>
+                <input id="name" type="text"
+                    placeholder="Например: Купил хлеб" required>
+
+                <label>Сумма (сум)</label>
+                <input id="amount" type="number"
+                    placeholder="Например: 5000" min="1" required>
+
+                <label>Категория</label>
+                <select id="category">
+                    <option>Продукты</option>
+                    <option>Транспорт</option>
+                    <option>Покупки</option>
+                    <option>Развлечения</option>
+                    <option>Зарплата</option>
+                    <option>Подарки</option>
+                    <option>Другое</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    + Добавить операцию
+                </button>
+            </form>
+        </div>
+
+        <div class="panel" id="debts">
+            <div class="panel-heading">
+                <div>
+                    <h2>Управление долгами</h2>
+                    <p>Учитывай деньги, которые тебе должны</p>
+                </div>
+            </div>
+
+            <form id="debtForm">
+                <label>Имя человека</label>
+                <input id="debtPerson" placeholder="Например: Али" required>
+
+                <label>Сумма долга (сум)</label>
+                <input id="debtAmount" type="number"
+                    placeholder="200000" min="1" required>
+
+                <button type="submit" class="debt-btn">
+                    + Добавить долг
+                </button>
+            </form>
+
+            <div id="debtList" class="debt-list"></div>
+        </div>
+    </section>
+
+    <section class="bottom-grid">
+        <div class="panel" id="analytics">
+            <div class="panel-heading">
+                <div>
+                    <h2>Финансовая аналитика</h2>
+                    <p>Соотношение доходов и расходов</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="financeChart" role="img"
+                    aria-label="Диаграмма соотношения доходов и расходов"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Последние операции</h2> 
+                    <p>История твоих финансов</p>
+                </div>
+            </div>
+            <div id="history" class="history"></div>
+        </div>
+    </section>
+
+    <footer>
+        MONEY FLOW © 2026 — Управляй своими финансами
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
